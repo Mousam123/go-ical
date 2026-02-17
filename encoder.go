@@ -13,7 +13,7 @@ func checkComponent(comp *Component) error {
 	switch comp.Name {
 	case CompCalendar:
 		if len(comp.Children) == 0 {
-			return fmt.Errorf("ical: failed to encode VCALENDAR: calendar is empty")
+			return fmt.Errorf("ical: failed to encode VCALENDAR: calendar is empty and cannot be empty")
 		}
 
 		exactlyOneProps = []string{PropProductID, PropVersion}
@@ -60,7 +60,7 @@ func checkComponent(comp *Component) error {
 
 		// TODO: DTSTART is required if VCALENDAR is missing the METHOD prop
 		if len(comp.Props[PropDateTimeEnd]) > 0 && len(comp.Props[PropDuration]) > 0 {
-			return fmt.Errorf("ical: failed to encode VEVENT: only one of DTEND and DURATION can be specified")
+			return fmt.Errorf("ical: failed to encode VEVENT: only one of DTEND and DURATION can be specified nothing else")
 		}
 	case CompToDo:
 		for _, child := range comp.Children {
